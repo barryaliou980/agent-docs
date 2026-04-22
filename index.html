@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoPredict — Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --surface-2: #1a1a1a;
+            --border: #222222;
+            --text: #e5e5e5;
+            --text-muted: #888888;
+            --primary: #3b82f6;
+            --primary-soft: #1e3a5f;
+            --accent: #10b981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Layout */
+        .app {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .logo h1 span { color: var(--primary); }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-section {
+            padding: 0 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section h3 {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            padding: 0 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            background: none;
+            border: none;
+            border-radius: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: left;
+        }
+
+        .nav-btn:hover {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        .nav-btn.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-btn .icon {
+            width: 18px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn .badge {
+            margin-left: auto;
+            font-size: 0.6rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 1rem;
+            background: var(--surface-2);
+            color: var(--text-muted);
+        }
+
+        .nav-btn.active .badge {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main content */
+        .main {
+            padding: 3rem 4rem;
+            max-width: 900px;
+        }
+
+        .main .header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .main .header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .main .header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.25rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-right: 0.5rem;
+        }
+
+        .tag-process { background: #1e3a5f; color: #60a5fa; }
+        .tag-system { background: #1a3d2e; color: #34d399; }
+        .tag-user { background: #3d2e1a; color: #fbbf24; }
+
+        /* Markdown content */
+        .content { animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin: 2.5rem 0 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .content h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin: 2rem 0 0.75rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            letter-spacing: -0.01em;
+        }
+
+        .content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .content p {
+            margin-bottom: 1rem;
+            color: #cccccc;
+        }
+
+        .content ul, .content ol {
+            margin: 0.5rem 0 1rem 1.5rem;
+            color: #cccccc;
+        }
+
+        .content li { margin-bottom: 0.4rem; }
+
+        .content strong { color: var(--text); }
+
+        .content code {
+            background: var(--surface-2);
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.25rem;
+            font-size: 0.85em;
+            color: var(--accent);
+            font-family: 'SF Mono', 'Fira Code', monospace;
+        }
+
+        .content pre {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .content pre code {
+            background: none;
+            padding: 0;
+            color: #b0b0b0;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .content th {
+            text-align: left;
+            padding: 0.75rem;
+            background: var(--surface);
+            border-bottom: 2px solid var(--border);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .content td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .content blockquote {
+            border-left: 3px solid var(--primary);
+            padding: 0.75rem 1rem;
+            margin: 1rem 0;
+            background: var(--primary-soft);
+            border-radius: 0 0.5rem 0.5rem 0;
+            color: #b0c4de;
+        }
+
+        /* Loading state */
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            color: var(--text-muted);
+        }
+
+        .loading::after {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 32px;
+            margin: 1rem auto;
+            border: 2px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Empty state */
+        .empty {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty .icon { font-size: 3rem; margin-bottom: 1rem; }
+
+        .empty h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty p { color: var(--text-muted); font-size: 0.9rem; }
+
+        .empty pre {
+            display: inline-block;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                z-index: 100;
+                transition: left 0.3s;
+                width: 280px;
+            }
+            .sidebar.open { left: 0; }
+            .main { padding: 2rem 1.5rem; }
+            .menu-toggle {
+                display: block !important;
+                position: fixed;
+                top: 1rem;
+                left: 1rem;
+                z-index: 101;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                color: var(--text);
+                padding: 0.5rem 0.75rem;
+                border-radius: 0.5rem;
+                cursor: pointer;
+                font-size: 1.25rem;
+            }
+        }
+
+        .menu-toggle { display: none; }
+    </style>
+</head>
+<body>
+    <button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+
+    <div class="app">
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>Chrono<span>Predict</span></h1>
+                <p>Documentation</p>
+            </div>
+
+            <div class="nav-section">
+                <h3>Frontend</h3>
+                <button class="nav-btn" onclick="loadDoc('frontend', 'process')" data-key="frontend-process">
+                    <span class="icon">&#9881;</span> Processus
+                    <span class="badge">DEV</span>
+                </button>
+                <button class="nav-btn" onclick="loadDoc('frontend', 'system')" data-key="frontend-system">
+                    <span class="icon">&#9044;</span> Système
+                    <span class="badge">TECH</span>
+                </button>
+                <button class="nav-btn" onclick="loadDoc('frontend', 'user')" data-key="frontend-user">
+                    <span class="icon">&#9733;</span> Utilisateur
+                    <span class="badge">GUIDE</span>
+                </button>
+            </div>
+
+            <div class="nav-section">
+                <h3>Backend</h3>
+                <button class="nav-btn" onclick="loadDoc('backend', 'process')" data-key="backend-process">
+                    <span class="icon">&#9881;</span> Processus
+                    <span class="badge">DEV</span>
+                </button>
+                <button class="nav-btn" onclick="loadDoc('backend', 'system')" data-key="backend-system">
+                    <span class="icon">&#9044;</span> Système
+                    <span class="badge">TECH</span>
+                </button>
+                <button class="nav-btn" onclick="loadDoc('backend', 'user')" data-key="backend-user">
+                    <span class="icon">&#9733;</span> Utilisateur
+                    <span class="badge">GUIDE</span>
+                </button>
+            </div>
+        </nav>
+
+        <main class="main">
+            <div class="header">
+                <h2 id="doc-title">Documentation ChronoPredict</h2>
+                <p id="doc-subtitle">Sélectionnez un document dans le menu latéral</p>
+            </div>
+            <div class="content" id="content">
+                <div class="empty">
+                    <div class="icon">&#128218;</div>
+                    <h3>Bienvenue dans la documentation</h3>
+                    <p>Choisissez un type de document et un repo pour commencer.</p>
+                    <p style="margin-top: 1rem; font-size: 0.8rem;">
+                        <strong>Processus</strong> — Méthode de dev, PR, comment contribuer<br>
+                        <strong>Système</strong> — Architecture, flux, modules, API<br>
+                        <strong>Utilisateur</strong> — Installation, usage, FAQ
+                    </p>
+                    <pre><code># Générer la documentation
+export ANTHROPIC_API_KEY='sk-ant-...'
+python generate.py</code></pre>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const DOC_META = {
+            process: { title: 'Documentation Processus', tag: 'process', tagLabel: 'PROCESSUS', desc: 'Méthode de développement, choix techniques, comment contribuer' },
+            system:  { title: 'Documentation Système',   tag: 'system',  tagLabel: 'SYSTÈME',   desc: 'Architecture, flux de données, modules, dépendances' },
+            user:    { title: 'Documentation Utilisateur', tag: 'user',  tagLabel: 'UTILISATEUR', desc: 'Installation, guide d\'usage, cas concrets, FAQ' },
+        };
+
+        const REPO_NAMES = { frontend: 'Frontend', backend: 'Backend' };
+        const FILE_MAP = { process: 'PROCESS.md', system: 'SYSTEM.md', user: 'USER.md' };
+
+        async function loadDoc(repo, type) {
+            const key = `${repo}-${type}`;
+            const meta = DOC_META[type];
+
+            // Update active state
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-key="${key}"]`)?.classList.add('active');
+
+            // Update header
+            document.getElementById('doc-title').innerHTML =
+                `<span class="tag tag-${meta.tag}">${meta.tagLabel}</span> ${REPO_NAMES[repo]} — ${meta.title}`;
+            document.getElementById('doc-subtitle').textContent = meta.desc;
+
+            // Show loading
+            const content = document.getElementById('content');
+            content.innerHTML = '<div class="loading">Chargement du document...</div>';
+
+            // Close mobile sidebar
+            document.querySelector('.sidebar').classList.remove('open');
+
+            try {
+                const url = `output/${repo}/${FILE_MAP[type]}`;
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    content.innerHTML = `
+                        <div class="empty">
+                            <div class="icon">&#128203;</div>
+                            <h3>Document pas encore généré</h3>
+                            <p>Lancez l'agent de documentation pour générer ce fichier :</p>
+                            <pre><code>export ANTHROPIC_API_KEY='sk-ant-...'
+python generate.py --repo ${repo} --doc ${type}</code></pre>
+                        </div>`;
+                    return;
+                }
+
+                const markdown = await response.text();
+                content.innerHTML = marked.parse(markdown);
+            } catch (err) {
+                content.innerHTML = `
+                    <div class="empty">
+                        <div class="icon">&#9888;</div>
+                        <h3>Erreur de chargement</h3>
+                        <p>${err.message}</p>
+                    </div>`;
+            }
+        }
+
+        // Load from URL hash
+        if (window.location.hash) {
+            const [repo, type] = window.location.hash.slice(1).split('-');
+            if (repo && type) loadDoc(repo, type);
+        }
+    </script>
+</body>
+</html>
